@@ -1,0 +1,75 @@
+[gd_scene load_steps=15 format=3 uid="uid://bd5m4ni6i3ovg"]
+
+[ext_resource type="Script" path="res://coin.gd" id="1_l171p"]
+[ext_resource type="Texture2D" uid="uid://8wq88uusv3yv" path="res://assets/coin/coin-frame-1.png" id="2_tjny5"]
+[ext_resource type="Texture2D" uid="uid://crov6mm1bh4to" path="res://assets/coin/coin-frame-2.png" id="3_1jjte"]
+[ext_resource type="Texture2D" uid="uid://bfww78mi8lnbn" path="res://assets/coin/coin-frame-3.png" id="4_ftytg"]
+[ext_resource type="Texture2D" uid="uid://ddytmlnvh6r06" path="res://assets/coin/coin-frame-4.png" id="5_w5wr1"]
+[ext_resource type="Texture2D" uid="uid://bgj6t0d2pemh2" path="res://assets/coin/coin-frame-5.png" id="6_645jk"]
+[ext_resource type="Texture2D" uid="uid://7ysuchsloypu" path="res://assets/coin/coin-frame-6.png" id="7_agyug"]
+[ext_resource type="Texture2D" uid="uid://sqv5h54ax1jo" path="res://assets/coin/coin-frame-7.png" id="8_f3662"]
+[ext_resource type="Texture2D" uid="uid://d4dwmcer7p80e" path="res://assets/coin/coin-frame-8.png" id="9_btdx6"]
+[ext_resource type="Texture2D" uid="uid://lj641uwpgft" path="res://assets/coin/coin-frame-9.png" id="10_tat00"]
+[ext_resource type="Texture2D" uid="uid://cynqc6aitukv2" path="res://assets/coin/coin-frame-10.png" id="11_0mtyt"]
+[ext_resource type="Texture2D" uid="uid://dh616om4luaie" path="res://assets/coin/coin-frame-11.png" id="12_4ce4g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pjq5p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tjny5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1jjte")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ftytg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_w5wr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_645jk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_agyug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_f3662")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_btdx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tat00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0mtyt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4ce4g")
+}],
+"loop": false,
+"name": &"shine",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_akt4u"]
+radius = 20.025
+
+[node name="Coin" type="Area2D" groups=["coins"]]
+script = ExtResource("1_l171p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_pjq5p")
+animation = &"shine"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1, 1)
+shape = SubResource("CircleShape2D_akt4u")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

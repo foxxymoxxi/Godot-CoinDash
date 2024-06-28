@@ -1,0 +1,60 @@
+[gd_scene load_steps=12 format=3 uid="uid://8gv5df60rmjt"]
+
+[ext_resource type="PackedScene" uid="uid://blcidtqsf0r2e" path="res://player.tscn" id="1_5pwbj"]
+[ext_resource type="Texture2D" uid="uid://m8d3cyijavaj" path="res://assets/grass.png" id="1_64g54"]
+[ext_resource type="Script" path="res://main.gd" id="1_qdixn"]
+[ext_resource type="PackedScene" uid="uid://bd5m4ni6i3ovg" path="res://coin.tscn" id="2_swt2i"]
+[ext_resource type="PackedScene" uid="uid://bw6evq571p63o" path="res://powerup.tscn" id="3_4qf2i"]
+[ext_resource type="PackedScene" uid="uid://c2865r2436l30" path="res://hud.tscn" id="5_x11ec"]
+[ext_resource type="AudioStream" uid="uid://cxjfdv6ttd0n8" path="res://assets/audio/Coin.wav" id="6_m5iuh"]
+[ext_resource type="AudioStream" uid="uid://itkvirbyh0j1" path="res://assets/audio/Level.wav" id="7_sir3c"]
+[ext_resource type="AudioStream" uid="uid://ds2rfdyaa3vlg" path="res://assets/audio/EndSound.wav" id="8_osbk3"]
+[ext_resource type="AudioStream" uid="uid://xjilxo560onm" path="res://assets/audio/Powerup.wav" id="9_2bwpl"]
+[ext_resource type="PackedScene" uid="uid://dofklkysl42k3" path="res://cactus.tscn" id="11_iv36j"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_qdixn")
+coin_scene = ExtResource("2_swt2i")
+powerup_scene = ExtResource("3_4qf2i")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_64g54")
+stretch_mode = 1
+
+[node name="Player" parent="." instance=ExtResource("1_5pwbj")]
+
+[node name="GameTimer" type="Timer" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("5_x11ec")]
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_m5iuh")
+
+[node name="LevelSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_sir3c")
+
+[node name="EndSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_osbk3")
+
+[node name="PowerupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_2bwpl")
+
+[node name="PowerupTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Cactus" parent="." instance=ExtResource("11_iv36j")]
+position = Vector2(114, 452)
+
+[node name="Cactus2" parent="." instance=ExtResource("11_iv36j")]
+position = Vector2(252, 217)
+
+[connection signal="hurt" from="Player" to="." method="_on_player_hurt"]
+[connection signal="pickup" from="Player" to="." method="_on_player_pickup"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
+[connection signal="timeout" from="PowerupTimer" to="." method="_on_powerup_timer_timeout"]
