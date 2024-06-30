@@ -29,5 +29,3 @@ func show_game_over():
 	$Message.text = "Coin Dash!"
 	$Message.show()
 	
-
-
